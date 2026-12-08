@@ -9,10 +9,12 @@ Type=simple
 User=nobody
 WorkingDirectory=/opt/ckom-status
 ExecStart=/usr/bin/python3 /opt/ckom-status/ckom-status-server.py
-# PENTING: ganti GANTI_PASSWORD_INI dengan password yang kuat.
+# PENTING: isi password SEBELUM enable service ini — server menolak
+# start bila password kosong atau masih berupa placeholder contoh.
+# Hapus tanda # di baris berikut dan ganti dengan password yang kuat:
+# Environment=CKOM_PASSWORD=password-yang-kuat
 # Password yang sama harus diisi di aplikasi (Pengaturan -> Password).
 Environment=CKOM_PORT=8080
-Environment=CKOM_PASSWORD=GANTI_PASSWORD_INI
 Restart=on-failure
 RestartSec=5
 

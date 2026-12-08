@@ -19,12 +19,14 @@ sudo chmod +x /opt/ckom-status/ckom-status-server.py
 sudo cp ckom-status.service /etc/systemd/system/
 ```
 
-**3. Isi password** — buka file service dan ganti `GANTI_PASSWORD_INI`
-dengan password yang kuat:
+**3. Isi password** — buka file service, hapus tanda `#` di baris
+`Environment=CKOM_PASSWORD=...`, dan isi dengan password yang kuat
+(jangan pakai placeholder contoh — server menolak start bila password
+masih berupa placeholder):
 
 ```bash
 sudo nano /etc/systemd/system/ckom-status.service
-# cari baris Environment=CKOM_PASSWORD=GANTI_PASSWORD_INI
+# cari baris: # Environment=CKOM_PASSWORD=password-yang-kuat
 ```
 
 **4. Jalankan:**
@@ -36,7 +38,9 @@ sudo systemctl status ckom-status
 ```
 
 Server jalan di port **8080** (ubah lewat `CKOM_PORT` di file service).
-Password wajib diisi — server menolak start bila `CKOM_PASSWORD` kosong.
+Password wajib diisi — server menolak start bila `CKOM_PASSWORD` kosong
+atau masih berupa placeholder contoh. Login dibatasi: 5 kali gagal dari
+satu IP akan memblokir IP itu selama 5 menit.
 
 ## Cek dengan curl
 
