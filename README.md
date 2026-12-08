@@ -62,6 +62,10 @@ curl -b cookies.txt http://localhost:8080/api/status
 Dari luar jaringan rumah, isi alamat Tailscale/domain server (lihat
 bagian akses luar di [server/README.md](server/README.md)).
 
+Tutorial lengkap akses dari luar rumah dengan domain sendiri
+(Cloudflare Tunnel + domain, dengan screenshot):
+[docs/tutorial-cloudflare/tutorial-cloudflare-tunnel.md](docs/tutorial-cloudflare/tutorial-cloudflare-tunnel.md).
+
 ## Fitur
 
 - Dasbor aplikasi: gauge lingkaran (CPU/RAM/Swap/Root/Home/disk ketiga)
