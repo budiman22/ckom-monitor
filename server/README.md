@@ -9,33 +9,37 @@ Jalan di Debian / Ubuntu / Raspberry Pi (Linux umum).
 
 ## Install
 
-```bash
-# 1. Salin file server
-sudo mkdir -p /opt/ckom-status
-sudo cp ckom-status-server.py /opt/ckom-status/
-sudo chmod +x /opt/ckom-status/ckom-status-server.py
+1. Salin file server:
 
-# 2. Pasang sebagai service
-sudo cp ckom-status.service /etc/systemd/system/
-```
+   ```bash
+   sudo mkdir -p /opt/ckom-status
+   sudo cp ckom-status-server.py /opt/ckom-status/
+   sudo chmod +x /opt/ckom-status/ckom-status-server.py
+   ```
 
-**3. Isi password** — buka file service, hapus tanda `#` di baris
-`Environment=CKOM_PASSWORD=...`, dan isi dengan password yang kuat
-(jangan pakai placeholder contoh — server menolak start bila password
-masih berupa placeholder):
+2. Pasang sebagai service:
 
-```bash
-sudo nano /etc/systemd/system/ckom-status.service
-# cari baris: # Environment=CKOM_PASSWORD=password-yang-kuat
-```
+   ```bash
+   sudo cp ckom-status.service /etc/systemd/system/
+   ```
 
-**4. Jalankan:**
+3. Isi password — buka file service, hapus tanda `#` di baris
+   `Environment=CKOM_PASSWORD=...`, dan isi dengan password yang kuat
+   (jangan pakai placeholder contoh — server menolak start bila
+   password masih berupa placeholder contoh):
 
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now ckom-status
-sudo systemctl status ckom-status
-```
+   ```bash
+   sudo nano /etc/systemd/system/ckom-status.service
+   # cari baris: # Environment=CKOM_PASSWORD=password-yang-kuat
+   ```
+
+4. Jalankan:
+
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ckom-status
+   sudo systemctl status ckom-status
+   ```
 
 Server jalan di port **8080** (ubah lewat `CKOM_PORT` di file service).
 Password wajib diisi — server menolak start bila `CKOM_PASSWORD` kosong

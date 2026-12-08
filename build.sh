@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 
 export JAVA_HOME="${JAVA_HOME:-$HOME/jdk17}"
-export ANDROID_HOME=/home/hatch/Android/sdk
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/sdk}"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/build-tools/34.0.0:$ANDROID_HOME/platform-tools:$PATH"
 
 APK_OUT="C-Kom-Monitor.apk"

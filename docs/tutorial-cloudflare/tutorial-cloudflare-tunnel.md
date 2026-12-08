@@ -22,6 +22,16 @@ menyajikan endpoint `/api/status` di port 8080). Kalau servermu
 adalah file manager C-Kom, lihat juga tutorial yang sama di repo
 [browser-file-manager-nas](https://github.com/budiman22/browser-file-manager-nas).
 
+> **Catatan port:** server status dan file manager C-Kom **keduanya
+> memakai port 8080 secara default dan tidak bisa jalan bersamaan di
+> port yang sama** — port yang sudah dipakai satu service tidak bisa
+> dipakai service lain. Bila keduanya dipakai di server yang sama,
+> bedakan portnya: server status lewat `CKOM_PORT` (mis.
+> `CKOM_PORT=8081` di file service-nya) dan file manager lewat
+> `FM_PORT`. Sesuaikan juga alamat yang diisi di aplikasi dan
+> `service: http://localhost:<port>` di `config.yml` tunnel (Langkah 8)
+> dengan port yang benar-benar dipakai.
+
 ## Kenapa cara ini?
 
 - **Internet rumah biasanya CGNAT** — IP publik dari ISP tidak bisa
@@ -251,11 +261,13 @@ tidak satu jaringan dengan server:
    Tunnel)"** dengan `https://yourdomain.my.id` (ganti dengan domainmu).
 3. Ketuk **SIMPAN**, lalu **UJI KONEKSI**.
 
-Aplikasi mencoba alamat utama dulu, lalu URL cadangan ini, lalu
-fallback Tailscale bila ada. Kalau URL cadangan kosong, aplikasi
+Aplikasi mencoba alamat utama dulu, lalu URL cadangan ini. Alamat
+Tailscale server juga bisa dipakai — isi sebagai alamat utama atau
+alamat cadangan di Pengaturan. Kalau URL cadangan kosong, aplikasi
 hanya mencoba alamat utama.
 
-> **Catatan:** kolom URL cadangan ini ada sejak aplikasi **v1.6**.
+> **Catatan:** kolom URL cadangan ini ada sejak aplikasi **v1.6**
+> (versi personal; di repo universal ini kolom itu ada sejak **v2.0**).
 > Kalau di Pengaturanmu kolom itu tidak ada, berarti aplikasi yang
 > terpasang masih versi lama — uninstall dulu, lalu install ulang
 > v1.6 (atau yang lebih baru) dari rilis repo ini. Update menimpa

@@ -14,6 +14,13 @@ punya server Linux di rumah dan ingin memantaunya dari HP.
 > your phone, with a home-screen widget. It talks to a tiny Python
 > stdlib status server (see `server/`). Built without Gradle.
 
+> **Catatan versi:** repo ini adalah **versi universal v2.0** — kode
+> yang dibersihkan dari alamat/nama spesifik supaya bisa dipakai siapa
+> saja. Repo ini **bukan** kode personal terbaru: fitur **sandi tamu**
+> (dan pengaturan sandi admin dari aplikasi) hanya ada di aplikasi
+> personal penulis dan **tidak ada di repo ini**. Jangan berharap
+> menemukan kolom "Sandi tamu" di aplikasi hasil build repo ini.
+
 ## Yang baru di v2.0 (universal)
 
 - **Tidak ada lagi alamat server bawaan.** Pengguna baru mengisi alamat
@@ -110,18 +117,40 @@ Tutorial lengkap akses dari luar rumah dengan domain sendiri
   app-widget` — widget terdaftar.
 - Cek string APK: tidak ada password hardcoded dan tidak ada alamat/IP
   spesifik siapa pun; yang ada hanya nama kunci (`password`,
-  `fm_session`, `server_url`, `session_token`).
+  `fm_session`, `server_url`, `session_token`). Verifikasi sendiri
+  pada APK hasil build Anda (bukan klaim yang harus dipercaya begitu
+  saja):
+
+```bash
+# Ekstrak semua string dari classes.dex di dalam APK:
+unzip -p C-Kom-Monitor.apk classes.dex | strings | grep -iE 'password|fm_session|server_url|session_token'
+# Yang muncul seharusnya hanya NAMA KUNCI di atas — bukan nilai
+# password dan bukan alamat/IP server siapa pun. Bila ada baris
+# mencurigakan (mis. alamat IP/hostname), periksa sumbernya di src/.
+```
 
 ## Build dari source
+
+Prasyarat build:
+
+- **JDK 17** (`JAVA_HOME` menunjuk ke JDK 17; default `$HOME/jdk17`).
+- **Android SDK**: platform `android-34` dan build-tools `34.0.0`
+  (`ANDROID_HOME` menunjuk ke folder SDK; default
+  `$HOME/Android/sdk`). Bila SDK Anda di tempat lain, isi
+  `ANDROID_HOME` (dan `JAVA_HOME` bila JDK di tempat lain) sebelum
+  build, mis. `ANDROID_HOME=/opt/android-sdk JAVA_HOME=/usr/lib/jvm/java-17-openjdk ./build.sh`.
+- Keystore release sendiri (lihat bawah) — keystore **tidak** disertakan
+  di repo ini.
+
+Cara build manual tanpa Gradle (aapt2 compile -> aapt2 link -> javac ->
+d8 -> zipalign -> apksigner) sudah dirangkum di `build.sh`; panduan
+lengkap langkah demi langkah ada di skill
+[android-apk-build](https://github.com/budiman22/android-apk-build-skill).
 
 ```bash
 ./build.sh   # memakai JDK 17 + Android SDK (platform android-34,
              # build-tools 34.0.0) — lihat skill android-apk-build
 ```
-
-Build manual tanpa Gradle: aapt2 compile -> aapt2 link -> javac ->
-d8 -> zipalign -> apksigner. Bila keystore Anda ada di tempat lain,
-isi `KEYSTORE_DIR` sebelum build:
 
 ```bash
 KEYSTORE_DIR=/path/ke/keystore ./build.sh
