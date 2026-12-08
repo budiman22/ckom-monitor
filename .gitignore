@@ -1,0 +1,23 @@
+# Keystore release — JANGAN PERNAH masuk repo.
+# Keystore disimpan terpisah; build.sh memakai keystore dari luar folder ini.
+keystore/
+
+# APK hasil build
+*.apk
+*.apk.idsig
+
+# Artefak build (aapt2 / javac / d8 / zipalign)
+classes/
+dexout/
+out/
+gen/
+test-classes/
+
+# File hasil kompilasi Java / dex
+*.class
+*.dex
+
+# Kunci editor / IDE
+.write-lock
+.idea/
+*.iml

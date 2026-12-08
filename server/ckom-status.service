@@ -1,0 +1,20 @@
+[Unit]
+Description=C-Kom Status Server (monitor server untuk aplikasi C-Kom Monitor)
+After=network.target
+
+[Service]
+Type=simple
+# Server ini hanya membaca /proc dan menjalankan `ps` (read-only),
+# jadi aman dijalankan sebagai user nobody.
+User=nobody
+WorkingDirectory=/opt/ckom-status
+ExecStart=/usr/bin/python3 /opt/ckom-status/ckom-status-server.py
+# PENTING: ganti GANTI_PASSWORD_INI dengan password yang kuat.
+# Password yang sama harus diisi di aplikasi (Pengaturan -> Password).
+Environment=CKOM_PORT=8080
+Environment=CKOM_PASSWORD=GANTI_PASSWORD_INI
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

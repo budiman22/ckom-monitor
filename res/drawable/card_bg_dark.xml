@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar kartu abu gelap membulat untuk varian gelap tema "Papan Dasbor" (v1.3).
+     Dipakai bila HP sedang mode gelap. Bayangan halus dari android:elevation. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#23272E" />
+    <corners android:radius="16dp" />
+</shape>

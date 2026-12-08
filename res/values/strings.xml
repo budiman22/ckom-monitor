@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">C-Kom Monitor</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="widget_label">C-Kom Monitor</string>
+
+    <string name="title_status">Status Server</string>
+    <string name="lbl_cpu">CPU</string>
+    <string name="lbl_cores">Per inti</string>
+    <string name="lbl_load">Beban (1/5/15 mnt)</string>
+    <string name="lbl_ram">Memori (RAM)</string>
+    <string name="lbl_swap">Swap</string>
+    <string name="lbl_disks">Penyimpanan</string>
+    <string name="lbl_uptime">Server nyala</string>
+    <string name="lbl_top_cpu">Proses teratas — CPU</string>
+    <string name="lbl_top_mem">Proses teratas — RAM</string>
+    <string name="btn_refresh">Segarkan</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_test">Uji Koneksi</string>
+    <string name="btn_back">Kembali</string>
+    <string name="lbl_url">Alamat server</string>
+    <string name="hint_url">contoh: http://192.168.1.10:8080</string>
+    <string name="lbl_fallback_url">Alamat server cadangan (opsional)</string>
+    <string name="hint_fallback_url">contoh: http://alamat-tailscale:8080 (boleh kosong)</string>
+    <string name="help_server">Isi alamat server tempat ckom-status-server berjalan — mis. http://192.168.1.10:8080 di Wi-Fi rumah, atau alamat Tailscale/domain bila akses dari luar jaringan. Password sama dengan yang dipasang di server (CKOM_PASSWORD). Alamat cadangan dicoba bila alamat utama tidak terjangkau.</string>
+    <string name="lbl_password">Password</string>
+    <string name="hint_password">Password yang dipasang di server (CKOM_PASSWORD)</string>
+    <string name="lbl_theme">Tema tampilan</string>
+    <string name="theme_dark">Gelap (Gauge)</string>
+    <string name="theme_light">Terang (Sebelumnya)</string>
+    <string name="theme_dashboard">Papan Dasbor</string>
+    <string name="card_root">Root ( / )</string>
+    <string name="card_home">Home</string>
+    <string name="card_xternal">Xternal</string>
+    <string name="card_clock">Waktu server</string>
+    <string name="msg_theme_saved">Tema disimpan</string>
+    <string name="msg_loading">Memuat…</string>
+    <string name="msg_updated">Terakhir diperbarui: %1$s</string>
+    <string name="msg_updated_fail">Terakhir diperbarui: gagal</string>
+    <string name="msg_no_cores">Jumlah inti: %1$d</string>
+    <string name="msg_no_swap">Swap: tidak ada</string>
+    <string name="err_offline">Tidak dapat terhubung ke server. Periksa alamat server di Pengaturan dan koneksi jaringan, lalu coba lagi.</string>
+    <string name="err_auth">Login gagal. Periksa password di Pengaturan.</string>
+    <string name="err_nopass">Password belum diisi. Buka Pengaturan dan isi password server.</string>
+    <string name="err_nourl">Alamat server belum diisi. Buka Pengaturan untuk mengisi alamat server dan password.</string>
+    <string name="err_server">Server menjawab tidak normal: %1$s</string>
+    <string name="msg_saved">Pengaturan disimpan</string>
+    <string name="msg_test_ok">Berhasil! CPU %1$s, RAM %2$s. Server dapat dijangkau lewat %3$s.</string>
+    <string name="msg_test_fail">Gagal: %1$s</string>
+    <string name="msg_fill_first">Isi alamat server dan password terlebih dahulu.</string>
+    <string name="msg_widget_hint">Ketuk widget untuk menyegarkan</string>
+</resources>
